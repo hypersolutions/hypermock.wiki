@@ -6,7 +6,7 @@ Given the following async function:
 Task<string> DownloadStatementsAsync(string account);
 ```
 
-The following test can be written to setup the async function and handle the _Task<T>_ return:
+The following test can be written to setup the async function and handle the _Task(of T)_ return:
 
 ```
 [TestMethod]
