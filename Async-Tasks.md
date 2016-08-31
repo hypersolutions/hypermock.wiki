@@ -1,4 +1,4 @@
-## Mocking an async function
+## Mocking an async task function
 
 Given the following async function:
 
@@ -14,9 +14,11 @@ public async Task DownloadStatementsAsync()
 {
     var info = new AccountInfo { Number = "1234" };
 
-    _mockService.Setup(s => s.DownloadStatementsAsync("1234")).Returns(Task.Run(() => "Statement"));
+    var mockService = Mock.Create<IAccountService>();
+    var controller = new AccountController(mockService.Object);
+    mockService.Setup(s => s.DownloadStatementsAsync("1234")).Returns(Task.Run(() => "Statement"));
 
-    var statement = await _controller.DownloadStatementsAsync(info);
+    var statement = await controller.DownloadStatementsAsync(info);
 
     Assert.AreEqual("Statement", statement);
 }
