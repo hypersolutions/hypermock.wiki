@@ -11,6 +11,7 @@ public interface IAccountService
     void Credit(string account, int amount);
     bool CanDebit(string account, int amount);
     void Debit(string account, int amount);
+    Task<string> DownloadStatementsAsync(string account);
 }
 
 public class AccountController
@@ -41,6 +42,11 @@ public class AccountController
     public void Manage(bool hasAccounts)
     {
         _accountService.HasAccounts = hasAccounts;
+    }
+
+    public async Task<string> DownloadStatementsAsync(AccountInfo info)
+    {
+        return await _accountService.DownloadStatementsAsync(info.Number);
     }
 }
 
@@ -176,6 +182,18 @@ public class AccountControllerTests
         _mockService.SetupSet(s => s.HasAccounts).SetValue(false).Throws<NotSupportedException>();
 
         _controller.Manage(false);
+    }
+
+    [TestMethod]
+    public async Task DownloadStatementsAsync()
+    {
+        var info = new AccountInfo { Number = "1234" };
+
+        _mockService.Setup(s => s.DownloadStatementsAsync("1234")).Returns(Task.Run(() => "Statement"));
+
+        var statement = await _controller.DownloadStatementsAsync(info);
+
+        Assert.AreEqual("Statement", statement);
     }
 }
 ```
