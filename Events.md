@@ -1,6 +1,6 @@
 ## Raising events on mocks
 
-There is some limited support for events in _HyperMock_. Given an interface exposes an event and a class registers a handler against it, _HyperMock_ allows raising of those events to test the handles attached:
+There is some limited support for events in _HyperMock_. Given an interface exposes an event and a class registers a handler against it, _HyperMock_ allows raising of those events to test the handlers attached:
 
 ```
 public interface IThermostatService
