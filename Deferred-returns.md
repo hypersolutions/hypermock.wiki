@@ -2,7 +2,7 @@
 
 There are situations where you may not know the value to be returned whilst configuring the _setup_ of a function or property.
 
-In these situations, the _Returns_ method is overloaded to accept a _Func<<T>>_ input, where T is the return type of the function or property:
+In these situations, the _Returns_ method is overloaded to accept a _Func(Of T)_ input, where T is the return type of the function or property:
 
 ```
 [TestMethod]
