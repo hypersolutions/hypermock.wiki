@@ -6,6 +6,7 @@ As of 2.0.4, both _out_ and _ref_ parameters are supported. This works with two 
 public interface IConverter
 {
     bool TryParse(string text, out int value);}
+}
 
 public class ConverterService
 {
