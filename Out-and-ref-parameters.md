@@ -47,4 +47,4 @@ public class ConverterServiceTests : TestBase<ConverterService>
 
 Here, the _WithOutArgs_ provides the mechanism to pass in the expected _out_ value when the function is called. The _ref_ process is exactly the same but you call _WithRefArgs_ instead.
 
-Some things to observe. Firstly the order of the values passed to _WithOutArgs_ or _WithRefArgs_ **must** match the order of the method signature. Secondly, due to the _DispatcherProxy_ and _RealProxy_ classes used under the hood, verifying calls with _out_ and/or _ref_ parameters will not work. This is because the values will not be available.
+Some things to observe. Firstly the order of the values passed to _WithOutArgs_ or _WithRefArgs_ **must** match the order of the method signature. Secondly, due to the _DispatcherProxy_ and _RealProxy_ classes used under the hood, verifying calls with _out_ and/or _ref_ parameters will not work. This is because the values will not be available when the calls are made.
