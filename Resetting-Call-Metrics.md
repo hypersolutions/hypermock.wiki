@@ -21,7 +21,7 @@ public async Task AuthenticateUserReturnsValidTrueForKnownUser()
 }
 ```
 
-Above you will see that this test contains a call to authenticate a user with a _username_ and _password_ and verifies that certain mock methods are called. The _mockDataService_ and _mockSettingsService_ are static variables, and are created in a static method marked with the _[ClassInitialize]_ attribute along with the _AuthenticationService_ instance itself.
+Above you will see that this test contains a call to authenticate a user with a _username_ and _password_ and verifies that certain mock methods are called. The __mockDataService_ and __mockSettingsService_ are static variables, and are created in a static method marked with the _[ClassInitialize]_ attribute along with the _AuthenticationService_ instance itself.
 
 The _using_ block will reset all the visit counts on the _mock_ objects so subsequent checks in this or other tests in this test class will also work.
 
