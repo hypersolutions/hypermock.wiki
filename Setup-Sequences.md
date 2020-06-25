@@ -1,5 +1,3 @@
-# Setup Sequences
-
 There are situations where you might want to call a _mock_ several times with the same parameters and get different returns or responses. This is where sequences come in.
 
 When you define your setup for a mock, you can chain returns and/or throws to the response, and each time the mocked action is called with the matching parameters, the next response in the chain is returned, For example:
